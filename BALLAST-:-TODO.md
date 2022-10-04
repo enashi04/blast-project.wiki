@@ -1,0 +1,1 @@
+* for n repeat sequences: find a way to  read these sequences and evaluate the e-value (i.e Collagen and transmembrane protein)
