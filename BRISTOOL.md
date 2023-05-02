@@ -150,6 +150,32 @@ For each iteration, the function extracts the query definition, iteration number
 
 Finally, the function frees any memory that was allocated during its execution.
 
+### void node_Iteration(xmlNode *node, char *mode, SpeciesInfo *speciesInfo, int query_length, FillSpeciesInfo *fillInfo, Hashmap *hashmap, char tabInfo[13][2][20], char *iteration_num)
+
+The node_Iteration function is a C function that takes in a pointer to an xmlNode struct, a string mode, a pointer to a SpeciesInfo struct, an integer query_length, a pointer to a FillSpeciesInfo function, a pointer to a Hashmap struct, a 2-dimensional character array tabInfo, and a string iteration_num. The purpose of this function is to iterate over the subnodes of the given xmlNode struct and extract information from the "iteration_hits" and "Hit" nodes.
+
+The function first prints a JSON key "hits": [ to an output file. It then iterates over the subnodes of the given xmlNode struct using a for loop, checking if the current node is the "iteration_hits" node. If it is, the function then iterates over the subnodes of the "iteration_hits" node using another for loop, checking if the current node is the "Hit" node. If it is, the function calls the node_HSP function to extract information from the HSP (high-scoring segment pair) node.
+
+After the iteration is complete, the function prints a closing bracket to the output file. If the mode argument is "gold", the function performs additional processing to extract motifs from a BLAST file using the BALLAST_ACCESS tool. The extracted motifs are then printed to the output file in JSON format. If the mode argument is not "gold", the function simply prints a closing bracket to the output file to close the iteration JSON object.
+
+### char *getHitAccession(xmlNode *node)
+
+getHitAccession is used to extract the hit accession from an XML node.
+
+The function takes an XML node as input and searches for the child node with the name "Hit_accession". If found, the function extracts the content of the node using xmlNodeGetContent and returns it as a string.
+If the child node with the name "Hit_accession" is not found, the function returns a NULL pointer.
+The second function is named "getSpecies" and is used to extract the name of the species from an XML node.
+
+### char *getSpecies(xmlNode *node, char *fragment)
+
+The function takes an XML node as input and searches for the child node with the name "Hit_def". If found, the function extracts the content of the node using xmlNodeGetContent and stores it in a char pointer called content.
+
+The function then checks if content contains the words "fragment" or "partial". If it does, it sets the value of the fragment parameter to "yes".
+The function then searches content for the substring enclosed in square brackets ([ and ]) and extracts the name of the species from it. The name of the species is returned as a char pointer.
+
+If content does not contain a substring enclosed in square brackets, the function searches for the substring "OS" followed by "OX" and extracts the name of the species between these substrings. The name of the species is returned as a char pointer.
+
+
 ### void node_HSP(xmlNode *node, char *mode,int query_length, SpeciesInfo *speciesInfo, FillSpeciesInfo *fillInfo, Hashmap *hashmap, char tabInfo[13][2][20])
 node_HSP is a function that processes an XML node representing a Blast HSP (high-scoring segment pair) and extracts information about the hit accession, fragment, and species. It also retrieves taxonomic information about the species from a Hashmap and generates output in JSON format.
 
