@@ -4,9 +4,9 @@ The main goal of BRISTOOL is to enrich the blast data and convert it into a more
 
 Here are the different files present to realize BRISTOOL : 
 
-## parsing.c
+## [parsing.c](XMLParse/code/parsing.c)
 EXECUTABLE
-## option.c
+## [options.c](XMLParse/code/options.c]
 
 This C code provides some functions to parse the command-line arguments passed to the program. The code is contained in a file called options.c and it includes a header file options.h and another header file log.h for logging purposes.
 
@@ -30,7 +30,7 @@ This function retrieves the name of the input file passed as argument by the use
 
 _The functions use the logging functions INFO, WARNING, ERROR, and FATAL defined in the log.h header file to display information, warnings, errors, and fatal errors, respectively._
 
-## parameters.h
+## [parameters.h](XMLParse/code/parameters.h)
 
 The parameters.h header file contains some constants and data structures used in the program.
 
@@ -61,7 +61,7 @@ Data structures:
    * lineage: the lineage of the species.
    * id: the taxid of the species.
 
-## blastInfo.c
+## [blastInfo.c](XMLParse/code/blastInfo.c)
 
 blastInfo.c is a C source code file that contains functions used to extract information from a BLAST XML output file. This file is included in the blastInfo module.
 
@@ -85,7 +85,6 @@ This function takes a string representing the name of the query species as input
 
 This function takes a string representing the name of the query species as input. It extracts the taxonomic ID and name of the query species using the getQuerySpeciesID and getQuerySpeciesName functions, respectively, and prints them to the output file in JSON format.
 
-
 ### char *getRank(char *line)
 
 This function takes a string representing a line in a BLAST taxonomy output file as input. It extracts the taxonomic rank of the species from the input line and returns it as a new dynamically allocated string.
@@ -102,7 +101,7 @@ The taxonomy information is organized into a hierarchy, with each level of the h
 
 The file contains information on over two million named species, as well as additional information on unnamed organisms, such as environmental samples and metagenomic sequences. It includes taxonomic classifications for all three domains of life (Archaea, Bacteria, and Eukarya) as well as viruses and other small genetic elements.
 
-## fillStructure.c
+## [fillStructure.c](XMLParse/code/fillStructure.c)
 
 The function fillStructure() reads a file called "taxonomy.dat" and fills a structure called "SpeciesInfo". This function takes the file buffer as an input and returns a pointer to the filled structure.
 
@@ -118,7 +117,7 @@ Finally, the function fills the current position of the output structure with th
 
 If the ID of the species does not match the index of the current iteration, the function fills the current position of the output structure with empty values.
 
-## hashmap.c
+## [hashmap.c](XMLParse/code/hashmap.c)
 hashmap.c is a C file implementing a hash map data structure
 
 ### unsigned int hash(const char *key)
@@ -136,7 +135,7 @@ a function that creates a new hashmap and populates it with key-value pairs, whe
 ### int get(Hashmap *hashmap, const char *key)
 The get function retrieves the value associated with a given key in the hashmap. It first computes the index of the key using a hash function and then searches for the key in the linked list of entries at that index. If the key is found, the corresponding value is returned. Otherwise, -1 is returned to indicate that the key is not in the hashmap.
 
-## lineage.c
+## [lineage.c](XMLParse/code/lineage.c)
 
 lineage.c is a C file that contains functions to create and manipulate lineages of species. This file is part of a larger software system that analyzes genetic sequences and produces data and reports.
 
@@ -149,7 +148,7 @@ This function takes a SpeciesInfo structure, an integer taxid, and a character a
 ### char *createLineage(SpeciesInfo *speciesInfo, char *species, Hashmap *hashmap)
 This function takes a SpeciesInfo structure, a character array species, and a Hashmap structure as input. It creates a lineage for the given species by calling the getLineage function, and then adds information about the parent species to the lineage.
 
-## extractmotifs.c
+## [extractmotifs.c](XMLParse/code/extractmotifs.c)
 extractmotifs.c is a C source file that contains the implementation of the function getMotifs(). This function takes a string representing a file as an input and returns a string in JSON format that contains information about motifs found in the file.
 
 The function first reads the contents of the file into a string and uses strtok() to extract each line. The first line is discarded since it is assumed to contain column headings. The remaining lines are processed one by one to extract the relevant information about motifs.
@@ -160,7 +159,7 @@ For each line, the function creates a JSON object that contains the extracted in
 
 Finally, the function adds the JSON objects for each motif to an array and returns the array in string format. The resulting string is a JSON object that contains an array of objects, where each object describes a motif found in the input file.
 
-## retrieveInfo.c
+## [retrieveInfo.c](XMLParse/code/retrieveInfo.c)
 ### void blastOutPut_iteration(xmlDoc *fichier, char *mode, char *buffer, char tabInfo[13][2][20])
 
 This function is used to extract information from a given XML file and convert it into JSON format. Specifically, it takes an XML file that contains output from a BLAST (Basic Local Alignment Search Tool) analysis and extracts relevant information such as the query name, query length, and iteration number. It then creates a JSON file containing this information along with additional information about the analysis.
@@ -210,7 +209,6 @@ The getHSP function is a C function that is used to extract information from an 
 
 node is a pointer to the current node in the XML tree. name is a string that represents the name of the XML element that the function is looking for. 
 
-
 The function first creates a label string by copying the name parameter and removing the first 4 characters. This is done because the first 4 characters of the name parameter are not used in the output (Hsp_).
 
 The function then checks if the name parameter matches the name of the current node in the XML tree. If there is a match, the content of the node is extracted using the xmlNodeGetContent function and output to the output file stream in JSON format.
@@ -240,6 +238,6 @@ After processing the species information, the function iterates through the chil
 
 Finally, the function generates the complete JSON output for the HSP, based on the specified output mode. The bronze mode includes only the hit accession, fragment, and species information. The silver mode adds the HSP information to the bronze output. The gold mode adds additional information about the query and subject sequences to the silver output. The output is written to a file specified by the output variable.
 
-## XMLtoBlast.c
+## [XMLtoBlast.c](XMLParse/code/XMLtoBlast.c)
 
 
