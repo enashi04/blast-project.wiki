@@ -6,7 +6,7 @@ Here are the different files present to realize BRISTOOL :
 
 ## [parsing.c](XMLParse/code/parsing.c)
 EXECUTABLE
-## [options.c](XMLParse/code/options.c]
+## [options.c](XMLParse/code/options.c)
 
 This C code provides some functions to parse the command-line arguments passed to the program. The code is contained in a file called options.c and it includes a header file options.h and another header file log.h for logging purposes.
 
