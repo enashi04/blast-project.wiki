@@ -2,7 +2,7 @@
 
 The main goal of BRISTOOL is to enrich the blast data and convert it into a more readable file type (JSON).
 
-You can find the code of BRISTOOL [here](XMLParse/code) 
+You can find the code of BRISTOOL [here](XMLParse/code/) 
 
 Here are the different files present to realize BRISTOOL : 
 
