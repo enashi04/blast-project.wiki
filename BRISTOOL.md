@@ -12,7 +12,7 @@ This C code provides some functions to parse the command-line arguments passed t
 
 The code includes the following functions:
 
-### help(char **argv): 
+### void help(char **argv): 
 
 This function displays help about how to use the program when the user requests it by passing -h or help as the first argument.
 
@@ -31,6 +31,36 @@ This function retrieves the name of the input file passed as argument by the use
 _The functions use the logging functions INFO, WARNING, ERROR, and FATAL defined in the log.h header file to display information, warnings, errors, and fatal errors, respectively._
 
 ## parameters.h
+
+The parameters.h header file contains some constants and data structures used in the program.
+
+Constants:
+
+* MIN_SIZE: the minimum size for a string.
+* MAX_SIZE: the maximum size for a string.
+* MAXI_SIZE: the maximum size for a lineage.
+* FILE_SIZE: the size of the taxonomy.dat file.
+* SPECIES_SIZE: the maximum taxid number for a species.
+* EXTRA_SIZE: the maximum number of characters in the output file.
+
+Defines:
+
+* FICHIER: the name of the taxonomy.dat file.
+* BLAST_FILE: the name of the output file of a BLAST search.
+* BALLAST_ACCESS: the path to the ballast executable.
+
+Data structures:
+
+* SpeciesInfo: a structure representing information about a species, containing:
+   * name: the name of the species.
+   * parentid: the taxid of the parent.
+   * rank: the rank of the species in the taxonomy.
+* FillSpeciesInfo: a structure representing information about a species, containing:
+   * name: the name of the species.
+   * rank: the rank of the species in the taxonomy.
+   * lineage: the lineage of the species.
+   * id: the taxid of the species.
+
 ## blastInfo.c
 
 blastInfo.c is a C source code file that contains functions used to extract information from a BLAST XML output file. This file is included in the blastInfo module.
@@ -131,7 +161,7 @@ For each line, the function creates a JSON object that contains the extracted in
 Finally, the function adds the JSON objects for each motif to an array and returns the array in string format. The resulting string is a JSON object that contains an array of objects, where each object describes a motif found in the input file.
 
 ## retrieveInfo.c
-### blastOutPut_iteration
+### void blastOutPut_iteration(xmlDoc *fichier, char *mode, char *buffer, char tabInfo[13][2][20])
 
 This function is used to extract information from a given XML file and convert it into JSON format. Specifically, it takes an XML file that contains output from a BLAST (Basic Local Alignment Search Tool) analysis and extracts relevant information such as the query name, query length, and iteration number. It then creates a JSON file containing this information along with additional information about the analysis.
 
@@ -175,6 +205,17 @@ The function then searches content for the substring enclosed in square brackets
 
 If content does not contain a substring enclosed in square brackets, the function searches for the substring "OS" followed by "OX" and extracts the name of the species between these substrings. The name of the species is returned as a char pointer.
 
+### void getHSP(xmlNode *node, const char *name)
+The getHSP function is a C function that is used to extract information from an XML file. The information is then output to a JSON file. The function takes two parameters: node and name.
+
+node is a pointer to the current node in the XML tree. name is a string that represents the name of the XML element that the function is looking for. 
+
+
+The function first creates a label string by copying the name parameter and removing the first 4 characters. This is done because the first 4 characters of the name parameter are not used in the output (Hsp_).
+
+The function then checks if the name parameter matches the name of the current node in the XML tree. If there is a match, the content of the node is extracted using the xmlNodeGetContent function and output to the output file stream in JSON format.
+
+Overall, the getHSP function is a useful utility function that simplifies the process of extracting information from an XML file and outputting it to a JSON file.
 
 ### void node_HSP(xmlNode *node, char *mode,int query_length, SpeciesInfo *speciesInfo, FillSpeciesInfo *fillInfo, Hashmap *hashmap, char tabInfo[13][2][20])
 node_HSP is a function that processes an XML node representing a Blast HSP (high-scoring segment pair) and extracts information about the hit accession, fragment, and species. It also retrieves taxonomic information about the species from a Hashmap and generates output in JSON format.
