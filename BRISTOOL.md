@@ -108,9 +108,71 @@ The get function retrieves the value associated with a given key in the hashmap.
 
 ## lineage.c
 
+lineage.c is a C file that contains functions to create and manipulate lineages of species. This file is part of a larger software system that analyzes genetic sequences and produces data and reports.
+
+### char *makebuffer(char *buffer)
+This function reads a taxonomy file and stores its contents in memory. It takes a filename as input and returns a character buffer that contains the contents of the file. The functions in lineage.c use several data structures and functions defined in other files, including log.h, lineage.h, blastInfo.h, and fillStructure
+
+### char *getLineage(SpeciesInfo *speciesInfo, char lineage[MAX_SIZE], int id)
+This function takes a SpeciesInfo structure, an integer taxid, and a character array lineage as input. It recursively retrieves the lineage of the species with the given taxid and stores it in the lineage array.
+
+### char *createLineage(SpeciesInfo *speciesInfo, char *species, Hashmap *hashmap)
+This function takes a SpeciesInfo structure, a character array species, and a Hashmap structure as input. It creates a lineage for the given species by calling the getLineage function, and then adds information about the parent species to the lineage.
 
 ## extractmotifs.c
+extractmotifs.c is a C source file that contains the implementation of the function getMotifs(). This function takes a string representing a file as an input and returns a string in JSON format that contains information about motifs found in the file.
+
+The function first reads the contents of the file into a string and uses strtok() to extract each line. The first line is discarded since it is assumed to contain column headings. The remaining lines are processed one by one to extract the relevant information about motifs.
+
+The information is extracted using sscanf() which reads data from the line according to a specified format string. The format string uses format specifiers to indicate the type and position of the data to be extracted. In this case, the line is assumed to have the format "pdebut - pfin:motifs:score", where pdebut and pfin are position values, motifs is the sequence of nucleotides or amino acids, and score is a numerical value indicating the significance of the motif.
+
+For each line, the function creates a JSON object that contains the extracted information about the motif. The object has three fields: "position", "motif", and "score". These fields correspond to the values extracted from the line using sscanf(). The JSON object is constructed by concatenating strings using strcat() and realloc() to resize the memory allocated to the createJSON string as needed.
+
+Finally, the function adds the JSON objects for each motif to an array and returns the array in string format. The resulting string is a JSON object that contains an array of objects, where each object describes a motif found in the input file.
+
 ## retrieveInfo.c
+### blastOutPut_iteration
+
+This function is used to extract information from a given XML file and convert it into JSON format. Specifically, it takes an XML file that contains output from a BLAST (Basic Local Alignment Search Tool) analysis and extracts relevant information such as the query name, query length, and iteration number. It then creates a JSON file containing this information along with additional information about the analysis.
+
+Parameters:
+
+* xmlDoc *fichier: a pointer to the XML document that contains the BLAST output
+* char *mode: a string that indicates the mode of the BLAST analysis (e.g., "gold")
+* char *buffer: a character buffer that contains the content of the XML file
+* char tabInfo[13][2][20]: a 3-dimensional array used to store additional information about the analysis
+
+The function begins by initializing some variables and getting the BLAST version and database information from the XML file. It then creates a structure to store species information and a hashmap to store the structure. If the mode is "gold," the function converts the XML file to a BLASTP file.
+
+The function then begins iterating through the XML nodes and extracts relevant information. If the current node is "BlastOutput_iterations," the function iterates through its child nodes and extracts information for each iteration.
+
+For each iteration, the function extracts the query definition, iteration number, and query length. It then displays the species name and calls another function to extract information about each hit in the iteration.
+
+Finally, the function frees any memory that was allocated during its execution.
+
+### void node_HSP(xmlNode *node, char *mode,int query_length, SpeciesInfo *speciesInfo, FillSpeciesInfo *fillInfo, Hashmap *hashmap, char tabInfo[13][2][20])
+node_HSP is a function that processes an XML node representing a Blast HSP (high-scoring segment pair) and extracts information about the hit accession, fragment, and species. It also retrieves taxonomic information about the species from a Hashmap and generates output in JSON format.
+
+The function takes the following arguments:
+
+* node: a pointer to an xmlNode struct representing the current HSP node in the XML tree.
+* mode: a string specifying the output mode ("bronze", "silver", or "gold").
+* query_length: an integer representing the length of the query sequence.
+* speciesInfo: an array of SpeciesInfo structs containing taxonomic information about the species.
+* fillInfo: an array of FillSpeciesInfo structs that will store information about the species encountered in the HSPs.
+* hashmap: a pointer to a Hashmap containing taxonomic information about the species.
+* tabInfo: a 13x2 array of strings that contains information about which taxonomic information to include in the output.
+
+The function starts by retrieving the hit accession and species information from the XML node. It then iterates through the children of the node, looking for a child node with the name "Hit_hsps". If such a node is found, it iterates through its children looking for a node with the name "Hsp". For each such node, it first checks if the hit accession is empty, and if so, sets it to the current hit ID. It then retrieves the taxonomic ID of the species from the Hashmap and generates a JSON object representing the species, including its name, taxonomic ID, and rank.
+
+If the tabInfo array indicates that the lineage of the species should be included in the output, the function calls the createLineage function to generate a string representing the lineage of the species, and adds it to the JSON object.
+
+If the fillInfo array is empty, the function adds the new species to the array along with its taxonomic information and lineage (if requested). If the array is not empty, it first checks if the species is already present in the array. If it is, it retrieves its taxonomic information (and lineage, if requested) from the array. If it is not present, the function adds the new species to the array and generates its taxonomic information (and lineage, if requested).
+
+After processing the species information, the function iterates through the children of the "Hsp" node, looking for a node with the name "Hsp_hit-from". It retrieves the hit-from and hit-to positions from this node and calculates the percent identity and percent coverage of the HSP. It then generates a JSON object representing the HSP, including its hit-from and hit-to positions, percent identity, percent coverage, and length.
+
+Finally, the function generates the complete JSON output for the HSP, based on the specified output mode. The bronze mode includes only the hit accession, fragment, and species information. The silver mode adds the HSP information to the bronze output. The gold mode adds additional information about the query and subject sequences to the silver output. The output is written to a file specified by the output variable.
+
 ## XMLtoBlast.c
 
 
