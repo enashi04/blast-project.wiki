@@ -2,13 +2,17 @@
 
 The main goal of BRISTOOL is to enrich the blast data and convert it into a more readable file type (JSON).
 
-> You can find the code of BRISTOOL [here](BRISTOOL/README.md)
+> You can find the code of BRISTOOL [here](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/README.md)
 
 Here are the different files present to realize BRISTOOL : 
 
-## [parsing.c](BRISTOOL/code/parsing.c)
-EXECUTABLE
-## [options.c](BRISTOOL/code/options.c)
+## [parsing.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/parsing.c)
+
+The file contains the main function that performs a BLAST processing on an XML file using several included files and functions.
+
+This program reads an XML file containing a BLAST output and extracts specific information from it, according to user preferences. The program takes input parameters from the command line and then prompts the user to select which information they want to display. If the user selects the "silver" mode, they will be presented with a list of options to choose from. Once the user has made their selections, the program extracts the requested information and outputs it to a file or to the console.
+
+## [options.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/options.c)
 
 This C code provides some functions to parse the command-line arguments passed to the program. The code is contained in a file called options.c and it includes a header file options.h and another header file log.h for logging purposes.
 
@@ -32,7 +36,7 @@ This function retrieves the name of the input file passed as argument by the use
 
 _The functions use the logging functions INFO, WARNING, ERROR, and FATAL defined in the log.h header file to display information, warnings, errors, and fatal errors, respectively._
 
-## [parameters.h](BRISTOOL/code/parameters.h)
+## [parameters.h](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/parameters.h)
 
 The parameters.h header file contains some constants and data structures used in the program.
 
@@ -63,7 +67,7 @@ Data structures:
    * lineage: the lineage of the species.
    * id: the taxid of the species.
 
-## [blastInfo.c](BRISTOOL/code/blastInfo.c)
+## [blastInfo.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/blastInfo.c)
 
 blastInfo.c is a C source code file that contains functions used to extract information from a BLAST XML output file. This file is included in the blastInfo module.
 
@@ -103,7 +107,7 @@ The taxonomy information is organized into a hierarchy, with each level of the h
 
 The file contains information on over two million named species, as well as additional information on unnamed organisms, such as environmental samples and metagenomic sequences. It includes taxonomic classifications for all three domains of life (Archaea, Bacteria, and Eukarya) as well as viruses and other small genetic elements.
 
-## [fillStructure.c](BRISTOOL/code/fillStructure.c)
+## [fillStructure.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/fillStructure.c)
 
 The function fillStructure() reads a file called "taxonomy.dat" and fills a structure called "SpeciesInfo". This function takes the file buffer as an input and returns a pointer to the filled structure.
 
@@ -119,7 +123,7 @@ Finally, the function fills the current position of the output structure with th
 
 If the ID of the species does not match the index of the current iteration, the function fills the current position of the output structure with empty values.
 
-## [hashmap.c](BRISTOOL/code/hashmap.c)
+## [hashmap.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/hashmap.c)
 hashmap.c is a C file implementing a hash map data structure
 
 ### unsigned int hash(const char *key)
@@ -137,12 +141,14 @@ a function that creates a new hashmap and populates it with key-value pairs, whe
 ### int get(Hashmap *hashmap, const char *key)
 The get function retrieves the value associated with a given key in the hashmap. It first computes the index of the key using a hash function and then searches for the key in the linked list of entries at that index. If the key is found, the corresponding value is returned. Otherwise, -1 is returned to indicate that the key is not in the hashmap.
 
-## [lineage.c](BRISTOOL/code/lineage.c)
+## [makebuffer.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/makebuffer.c)
+
+char *makebuffer(char *buffer)
+This function reads a taxonomy file and stores its contents in memory. It takes a filename as input and returns a character buffer that contains the contents of the file. The functions in lineage.c use several data structures and functions defined in other files, including log.h, lineage.h, blastInfo.h, and fillStructure
+
+## [lineage.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/lineage.c)
 
 lineage.c is a C file that contains functions to create and manipulate lineages of species. This file is part of a larger software system that analyzes genetic sequences and produces data and reports.
-
-### char *makebuffer(char *buffer)
-This function reads a taxonomy file and stores its contents in memory. It takes a filename as input and returns a character buffer that contains the contents of the file. The functions in lineage.c use several data structures and functions defined in other files, including log.h, lineage.h, blastInfo.h, and fillStructure
 
 ### char *getLineage(SpeciesInfo *speciesInfo, char lineage[MAX_SIZE], int id)
 This function takes a SpeciesInfo structure, an integer taxid, and a character array lineage as input. It recursively retrieves the lineage of the species with the given taxid and stores it in the lineage array.
@@ -150,7 +156,7 @@ This function takes a SpeciesInfo structure, an integer taxid, and a character a
 ### char *createLineage(SpeciesInfo *speciesInfo, char *species, Hashmap *hashmap)
 This function takes a SpeciesInfo structure, a character array species, and a Hashmap structure as input. It creates a lineage for the given species by calling the getLineage function, and then adds information about the parent species to the lineage.
 
-## [extractmotifs.c](BRISTOOL/code/extractmotifs.c)
+## [extractmotifs.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/extractMotifs.c)
 extractmotifs.c is a C source file that contains the implementation of the function getMotifs(). This function takes a string representing a file as an input and returns a string in JSON format that contains information about motifs found in the file.
 
 The function first reads the contents of the file into a string and uses strtok() to extract each line. The first line is discarded since it is assumed to contain column headings. The remaining lines are processed one by one to extract the relevant information about motifs.
@@ -161,7 +167,7 @@ For each line, the function creates a JSON object that contains the extracted in
 
 Finally, the function adds the JSON objects for each motif to an array and returns the array in string format. The resulting string is a JSON object that contains an array of objects, where each object describes a motif found in the input file.
 
-## [retrieveInfo.c](BRISTOOL/code/retrieveInfo.c)
+## [retrieveInfo.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/retrieveInfo.c)
 ### void blastOutPut_iteration(xmlDoc *fichier, char *mode, char *buffer, char tabInfo[13][2][20])
 
 This function is used to extract information from a given XML file and convert it into JSON format. Specifically, it takes an XML file that contains output from a BLAST (Basic Local Alignment Search Tool) analysis and extracts relevant information such as the query name, query length, and iteration number. It then creates a JSON file containing this information along with additional information about the analysis.
@@ -240,6 +246,6 @@ After processing the species information, the function iterates through the chil
 
 Finally, the function generates the complete JSON output for the HSP, based on the specified output mode. The bronze mode includes only the hit accession, fragment, and species information. The silver mode adds the HSP information to the bronze output. The gold mode adds additional information about the query and subject sequences to the silver output. The output is written to a file specified by the output variable.
 
-## [XMLtoBlast.c](BRISTOOL/code/XMLtoBlast.c)
+## [XMLtoBlast.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/XMLtoBLASTP.c)
 
 
