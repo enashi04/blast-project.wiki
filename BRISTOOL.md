@@ -1,4 +1,4 @@
-# BRISTOOL
+# OBJECTIVE
 
 The main goal of BRISTOOL is to enrich the blast data and convert it into a more readable file type (JSON).
 
