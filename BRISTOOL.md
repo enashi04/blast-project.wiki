@@ -6,7 +6,7 @@ The main goal of BRISTOOL is to enrich the blast data and convert it into a more
 
 Here are the different files present to realize BRISTOOL : 
 
-## [parsing.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/parsing.c)
+## [bristool.c](https://github.com/enashi04/blast-project/blob/e57c5a5908f1251c23defdb6afe7eae8558ded1b/BRISTOOL/code/bristool.c)
 
 The file contains the main function that performs a BLAST processing on an XML file using several included files and functions.
 
